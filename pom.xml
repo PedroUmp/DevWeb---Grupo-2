@@ -96,6 +96,14 @@
             <version>0.13.0</version>
         </dependency>
 
+        <!-- ============ Testes E2E (Playwright) ============ -->
+        <dependency>
+            <groupId>com.microsoft.playwright</groupId>
+            <artifactId>playwright</artifactId>
+            <version>1.60.0</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
     <build>
