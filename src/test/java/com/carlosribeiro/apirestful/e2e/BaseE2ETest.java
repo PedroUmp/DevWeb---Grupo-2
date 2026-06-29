@@ -47,6 +47,18 @@ public abstract class BaseE2ETest {
     @AfterEach
     void fecharContexto(TestInfo info) {
         String nome = info.getTestMethod().map(java.lang.reflect.Method::getName).orElse("teste");
+
+        // Print do ESTADO FINAL da tela. Roda sempre (o @AfterEach executa mesmo
+        // quando o teste FALHA), entao serve de evidencia do "vermelho" -- ex.: no
+        // caso do Tomate, mostra a lista sem o Tomate no instante em que o assert desistiu.
+        try {
+            page.screenshot(new Page.ScreenshotOptions()
+                    .setPath(Paths.get("target/e2e-prints/99-estado-final-" + nome + ".png"))
+                    .setFullPage(true));
+        } catch (Exception ignorado) {
+            // pagina ja pode ter sido fechada; ignorar
+        }
+
         context.tracing().stop(new Tracing.StopOptions()
                 .setPath(Paths.get("target/e2e-traces/" + nome + ".zip")));
         context.close();  // finaliza o arquivo de vídeo
